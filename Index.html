@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sourabh Mandol - Business Analytics Researcher</title>
+    <meta name="description" content="Dr. Sourabh Mandol - Business Analytics Researcher, Postdoctoral Fellow at KMUTNB Thailand, and Strategic Advisor at Carbun Labs">
+    <meta name="keywords" content="business analytics, machine learning, data science, predictive modeling, digital twins">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 25% 25%, white 2px, transparent 2px);
+            background-size: 60px 60px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 4px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-info h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .header-info .title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            font-size: 2.2rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.5rem;
+            color: #2563eb;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .position-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .duration {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .institution {
+            font-size: 1.1rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .achievements li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievements li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-size: 0.8rem;
+        }
+
+        /* Publications Section */
+        .publication-item {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #10b981;
+        }
+
+        .publication-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-details {
+            color: #666;
+            font-style: italic;
+        }
+
+        .publication-type {
+            background: #10b981;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Research Section */
+        .research-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .research-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #bae6fd;
+        }
+
+        .research-card h4 {
+            color: #0369a1;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .research-card ul {
+            list-style: none;
+        }
+
+        .research-card li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .research-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #0369a1;
+            font-weight: bold;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .header-info h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="header-info">
+                    <h1>Dr. Sourabh Mandol</h1>
+                    <div class="title">Business Analytics Researcher | Strategic Advisor | Academic Leader</div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:sourabh0147@gmail.com">sourabh0147@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kolkata, India</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <a href="#" target="_blank">LinkedIn</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <a href="https://scholar.google.com/citations?user=35yjZVQAAAAJ" target="_blank">Google Scholar</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-university"></i>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=56910135300" target="_blank">Scopus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="#about" class="active">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="about" class="section">
+            <h2><i class="fas fa-user"></i> About Me</h2>
+            <div class="about-grid">
+                <div>
+                    <p>I am a distinguished business analytics educator and researcher with extensive expertise in data-driven decision making, machine learning applications, and predictive modeling for business optimization. My career spans academia and industry, bridging theoretical research with practical applications.</p>
+                    
+                    <p>Currently serving dual roles as a Postdoctoral Research Fellow at King Mongkut's University of Technology North Bangkok and Strategic Advisor at Carbun Labs, I specialize in developing innovative solutions through data-driven optimization, digital twin technologies, and advanced business intelligence systems.</p>
+                    
+                    <p>My research focuses on applying cutting-edge analytics methodologies to solve complex business and engineering challenges, with particular emphasis on sustainability, predictive modeling, and system optimization.</p>
+                    
+                    <div class="expertise-tags">
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Data Science</span>
+                        <span class="tag">Predictive Modeling</span>
+                        <span class="tag">Digital Twins</span>
+                        <span class="tag">Business Intelligence</span>
+                        <span class="tag">Statistical Analysis</span>
+                        <span class="tag">Python/MATLAB</span>
+                        <span class="tag">Optimization</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">7+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">17+</div>
+                            <div class="stat-label">Publications</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Students Taught</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">47</div>
+                            <div class="stat-label">Citations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="position-title">Postdoctoral Research Fellow</div>
+                        <div class="institution">King Mongkut's University of Technology North Bangkok, Thailand</div>
+                    </div>
+                    <div class="duration">July 2025 – Present</div>
+                </div>
+                <ul class="achievements">
+                    <li>Thailand National Postdoctoral Fellowship recipient</li>
+                    <li>Leading research in surface modification using data-driven optimization</li>
+                    <li>Developing predictive models for material performance optimization</li>
+                    <li>Project focus: "Surface Modification of High-entropy Alloy Coatings"</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="position-title">Strategic Advisor</div>
+                        <div class="institution">Carbun Labs | Data Analysis & Business Intelligence</div>
+                    </div>
+                    <div class="duration">June 2024 – Present</div>
+                </div>
+                <ul class="achievements">
+                    <li>Strategic leadership in advancing data analysis capabilities</li>
+                    <li>Process optimization through data insights and enhanced operational efficiency</li>
+                    <li>Quality management frameworks and analytical tools integration</li>
+                    <li>Team development and mentoring in data analytics for strategic decision-making</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="position-title">Assistant Professor (Business Analytics)</div>
+                        <div class="institution">Symbiosis Institute of Business Management Pune</div>
+                    </div>
+                    <div class="duration">January 2025 – May 2025</div>
+                </div>
+                <ul class="achievements">
+                    <li>Delivered graduate-level courses to 200+ students annually</li>
+                    <li>Led interdisciplinary research in sustainable business intelligence</li>
+                    <li>Mentored 15+ students in analytics projects with industry collaborations</li>
+                    <li>Established partnerships with industry leaders for real-world applications</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="position-title">Assistant Professor (Business Analytics)</div>
+                        <div class="institution">Woxsen University – School of Business</div>
+                    </div>
+                    <div class="duration">June 2024 – November 2024</div>
+                </div>
+                <ul class="achievements">
+                    <li>Developed comprehensive curriculum in social media analytics and web intelligence</li>
+                    <li>Supervised 20+ postgraduate research projects in predictive modeling</li>
+                    <li>Implemented experiential learning frameworks increasing student engagement</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="research" class="section">
+            <h2><i class="fas fa-microscope"></i> Research Interests</h2>
+            
+            <div class="research-areas">
+                <div class="research-card">
+                    <h4>Primary Research Areas</h4>
+                    <ul>
+                        <li>Machine Learning Applications in Business and Healthcare Analytics</li>
+                        <li>Data-Driven Decision Making and Business Intelligence Systems</li>
+                        <li>Predictive Modeling for Sustainability and Eco-Design</li>
+                        <li>Digital Twin Technologies for Business Process Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="research-card">
+                    <h4>Secondary Research Areas</h4>
+                    <ul>
+                        <li>Statistical Analysis and Optimization in Product Development</li>
+                        <li>AI-Driven Diagnostics and Healthcare Informatics</li>
+                        <li>Operations Research and Supply Chain Analytics</li>
+                        <li>Social Media Analytics and Consumer Behavior Modeling</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="publications" class="section">
+            <h2><i class="fas fa-book"></i> Selected Publications</h2>
+            
+            <div class="publication-item">
+                <div class="publication-title">Robust optimization in determining failure criteria of a planetary gear assembly considering fatigue condition</div>
+                <div class="publication-details">Mandol, S., Bhattacharjee, D., & Dan, P. K. (2016). Structural and Multidisciplinary Optimization, 53(2), 291-302.</div>
+                <span class="publication-type">SCI Journal</span>
+            </div>
+
+            <div class="publication-item">
+                <div class="publication-title">Meta-model-based optimization of rule-based energy management in second-hand plug-in hybrid electric vehicles</div>
+                <div class="publication-details">Bhattacharjee, D., Mandol, S., & Ghosh, T. (2025). Data Science and Management.</div>
+                <span class="publication-type">SCI Journal</span>
+            </div>
+
+            <div class="publication-item">
+                <div class="publication-title">Failure prediction of gear mechanism at multiple gear shift configuration utilizing experimental design and integer programming method</div>
+                <div class="publication-details">Mandol, S., Bhattacharjee, D., Kumar, M. H., Verma, A., & Govindan, R. (2024). International Journal on Interactive Design and Manufacturing (IJIDeM).</div>
+                <span class="publication-type">ESCI Journal</span>
+            </div>
+
+            <p><strong>Research Metrics:</strong> 47 Citations (Google Scholar) | h-index: 3 | i10-index: 2</p>
+            <p><strong>Total Publications:</strong> 17+ peer-reviewed articles, conference papers, and book chapters</p>
+        </section>
+
+        <section id="achievements" class="section">
+            <h2><i class="fas fa-trophy"></i> Achievements & Recognition</h2>
+            
+            <h3>Fellowships & Awards</h3>
+            <ul class="achievements">
+                <li>Thailand National Postdoctoral Fellowship Program (2025-2026)</li>
+                <li>Institute Research Assistantship, IIT Kharagpur (2015-2022)</li>
+                <li>AICTE TEQIP Teaching Assistantship (2013-2015)</li>
+            </ul>
+
+            <h3>Professional Leadership</h3>
+            <ul class="achievements">
+                <li>Organized International Faculty Development Program with 219+ participants</li>
+                <li>Coordinated 6-day Faculty Workshop on Design Thinking and Entrepreneurship</li>
+                <li>Peer reviewer for multiple journals in optimization and data science</li>
+                <li>Mentored 50+ student projects with 95% completion rate</li>
+            </ul>
+
+            <h3>Technical Competencies</h3>
+            <ul class="achievements">
+                <li>Programming: Python (Pandas, NumPy, Scikit-learn), MATLAB, R</li>
+                <li>Analytics Tools: MINITAB, SPSS, Tableau, Power BI</li>
+                <li>Machine Learning: Neural Networks, Ensemble Methods, Deep Learning</li>
+                <li>Engineering Software: SOLIDWORKS, ANSYS, AutoCAD</li>
+            </ul>
+        </section>
+
+        <section id="contact" class="section">
+            <h2><i class="fas fa-envelope"></i> Contact Information</h2>
+            
+            <div class="about-grid">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <p>I am always interested in collaborating on research projects, consulting opportunities, and academic partnerships. Feel free to reach out to discuss potential collaborations in business analytics, data science, or educational initiatives.</p>
+                    
+                    <div class="contact-info" style="flex-direction: column; align-items: flex-start; color: #333;">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:sourabh0147@gmail.com" style="color: #3b82f6;">sourabh0147@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kolkata, India</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <a href="https://scholar.google.com/citations?user=35yjZVQAAAAJ" target="_blank" style="color: #3b82f6;">Google Scholar Profile</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-university"></i>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=56910135300" target="_blank" style="color: #3b82f6;">Scopus Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Current Affiliations</h3>
+                    <p><strong>Postdoctoral Research Fellow</strong><br>
+                    Tribo-Systems for Industrial Tools and Machinery Research Laboratory<br>
+                    King Mongkut's University of Technology North Bangkok, Thailand</p>
+                    
+                    <p><strong>Strategic Advisor</strong><br>
+                    Carbun Labs<br>
+                    Data Analysis & Business Intelligence</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Dr. Sourabh Mandol. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://scholar.google.com/citations?user=35yjZVQAAAAJ" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=56910135300" title="Scopus" target="_blank"><i class="fas fa-university"></i></a>
+                <a href="#" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                <a href="mailto:sourabh0147@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
